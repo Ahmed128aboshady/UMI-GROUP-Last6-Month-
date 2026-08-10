@@ -12,16 +12,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>GITEX Global 2026 — 4K Fullscreen 3D Morphing Experience | UMI Group</title>
 
-<!-- High-Tech Google Fonts & Three.js Libraries -->
+<!-- High-Tech Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-<!-- Three.js & OrbitControls & GLTFLoader -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 
 <style>
   /* 🛑 OVERFLOW & RESET RULES 🛑 */
@@ -61,7 +56,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* LIGHT OVERLAY FOR LUXURIOUS DEPTH */
   .umi-hero-overlay-light {
     position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(circle at 50% 50%, rgba(2, 4, 10, 0.15) 0%, rgba(2, 4, 10, 0.65) 100%),
+    background: radial-gradient(circle at 50% 50%, rgba(2, 4, 10, 0.1) 0%, rgba(2, 4, 10, 0.6) 100%),
                 linear-gradient(180deg, rgba(2, 4, 10, 0.4) 0%, transparent 30%, transparent 70%, rgba(2, 4, 10, 0.95) 100%);
   }
 
@@ -96,11 +91,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   @keyframes umiBounce { 0%, 100% { transform: translate(-50%, 0); opacity: 0.85; } 50% { transform: translate(-50%, 10px); opacity: 1; } }
 
-  /* 🌌 2️⃣ SECTION 2: SMOOTH MORPH TRANSITION + INTERACTIVE 3D MODEL CANVAS */
+  /* 🌌 2️⃣ SECTION 2: SMOOTH MORPH TRANSITION + REAL DUBAI HEALTH 4K STAND WITH 3D PARALLAX TILT */
   .umi-section2-wrapper {
     position: relative; z-index: 3; min-height: 100vh;
     padding: 120px 20px 80px !important; width: 100%;
     background: #02040a; display: flex; align-items: center;
+    perspective: 1000px;
   }
 
   .umi-section2-container {
@@ -156,42 +152,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .umi-sec2-cta:hover { transform: translateY(-3px); box-shadow: 0 18px 45px rgba(233,30,140,0.7); }
 
-  /* RIGHT 3D MODEL CONTAINER (INTERACTIVE THREE.JS ORBIT CANVAS) */
+  /* RIGHT 3D MODEL LANDING CONTAINER (REAL DUBAI HEALTH 4K STAND WITH INTERACTIVE PARALLAX TILT) */
   .umi-sec2-right {
     position: relative; width: 100%; height: 520px;
-    border-radius: 28px; border: 1px solid rgba(0, 242, 254, 0.4);
-    background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(25px);
-    box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(0, 242, 254, 0.25);
+    border-radius: 28px; border: 1px solid rgba(0, 242, 254, 0.5);
+    background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(25px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 45px rgba(0, 242, 254, 0.3);
     overflow: hidden; opacity: 0; transform: translateX(70px);
     transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-style: preserve-3d; cursor: pointer;
   }
   .umi-sec2-right.active { opacity: 1; transform: translateX(0); }
 
-  /* THREE.JS CANVAS STYLES */
-  #umi3dModelCanvas {
-    width: 100%; height: 100%; display: block; cursor: grab;
+  .umi-3d-tilt-img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.1s linear, filter 0.3s ease;
+    filter: brightness(1.05) contrast(1.05);
   }
-  #umi3dModelCanvas:active { cursor: grabbing; }
 
   .umi-3d-hud-badge {
-    position: absolute; bottom: 20px; left: 20px; pointer-events: none;
-    background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px);
+    position: absolute; bottom: 20px; left: 20px; pointer-events: none; z-index: 10;
+    background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(14px);
     border: 1px solid rgba(0, 242, 254, 0.5); color: #00f2fe;
     padding: 8px 18px; border-radius: 30px; font-weight: 800; font-size: 0.82rem;
-    display: flex; align-items: center; gap: 8px; box-shadow: 0 0 20px rgba(0,242,254,0.3);
+    display: flex; align-items: center; gap: 8px; box-shadow: 0 0 20px rgba(0,242,254,0.35);
   }
 
-  /* LOADING SPINNER FOR 3D MODEL */
-  .umi-3d-loader {
-    position: absolute; inset: 0; background: rgba(15, 23, 42, 0.9);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 12px; z-index: 5; transition: opacity 0.5s ease;
-  }
-  .umi-spinner {
-    width: 44px; height: 44px; border: 4px solid rgba(0, 242, 254, 0.2);
-    border-top: 4px solid #00f2fe; border-radius: 50%; animation: spin 1s linear infinite;
-  }
-  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  /* HUD CORNER HIGHLIGHTS FOR THE RIGHT CARD */
+  .umi-card-corner-tl { position: absolute; top: 15px; left: 15px; border-top: 3px solid #00f2fe; border-left: 3px solid #00f2fe; width: 25px; height: 25px; pointer-events: none; }
+  .umi-card-corner-tr { position: absolute; top: 15px; right: 15px; border-top: 3px solid #00f2fe; border-right: 3px solid #00f2fe; width: 25px; height: 25px; pointer-events: none; }
+  .umi-card-corner-bl { position: absolute; bottom: 15px; left: 15px; border-bottom: 3px solid #e91e8c; border-left: 3px solid #e91e8c; width: 25px; height: 25px; pointer-events: none; }
+  .umi-card-corner-br { position: absolute; bottom: 15px; right: 15px; border-bottom: 3px solid #e91e8c; border-right: 3px solid #e91e8c; width: 25px; height: 25px; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -224,7 +215,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 </div>
 
-<!-- 🌌 2️⃣ SECTION 2: SMOOTH MORPH TRANSITION + INTERACTIVE 3D MODEL CANVAS -->
+<!-- 🌌 2️⃣ SECTION 2: SMOOTH MORPH TRANSITION + REAL DUBAI HEALTH 4K STAND WITH 3D TILT -->
 <div class="umi-section2-wrapper" id="umiSec2">
   <div class="umi-section2-container">
     
@@ -256,29 +247,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </a>
     </div>
 
-    <!-- RIGHT INTERACTIVE 3D MODEL CANVAS -->
+    <!-- RIGHT REAL DUBAI HEALTH 4K STAND WITH 3D PARALLAX TILT -->
     <div class="umi-sec2-right" id="umiSec2Right">
-      
-      <!-- 3D LOADER -->
-      <div class="umi-3d-loader" id="umi3dLoader">
-        <div class="umi-spinner"></div>
-        <div style="font-size:0.85rem; font-weight:800; color:#00f2fe; font-family:'Orbitron';">LOADING 3D STAND MODEL...</div>
-      </div>
+      <img src="assets/dh_hero/stand_right_4k.jpg" alt="Dubai Health 4K Stand Render" class="umi-3d-tilt-img" id="umiTiltImg">
 
-      <!-- THREE.JS CANVAS -->
-      <canvas id="umi3dModelCanvas"></canvas>
+      <div class="umi-card-corner-tl"></div>
+      <div class="umi-card-corner-tr"></div>
+      <div class="umi-card-corner-bl"></div>
+      <div class="umi-card-corner-br"></div>
 
       <!-- INTERACTIVE HUD BADGE -->
       <div class="umi-3d-hud-badge">
-        <span>🖱️ Drag to rotate 3D Stand in 360°</span>
+        <span>🤖 4K Interactive Render: Dubai Health Pavilion</span>
       </div>
-
     </div>
 
   </div>
 </div>
 
-<!-- ⚡ 4K NEURAL CANVAS, SCROLL MORPH & THREE.JS 3D MODEL ENGINE -->
+<!-- ⚡ 4K NEURAL CANVAS, SCROLL MORPH & 3D PARALLAX TILT SCRIPT -->
 <script>
 // 1. NEURAL CANVAS BACKDROP
 (function init4kCanvas() {
@@ -365,139 +352,29 @@ window.addEventListener("scroll", function () {
   }
 });
 
-// 3. THREE.JS 3D MODEL LOADER & INTERACTIVE ORBIT CONTROLS
-(function initThreeJsModel() {
-  var canvas = document.getElementById("umi3dModelCanvas");
-  var container = document.getElementById("umiSec2Right");
-  var loaderEl = document.getElementById("umi3dLoader");
-  if (!canvas || !container) return;
+// 3. INTERACTIVE 3D PARALLAX TILT FOR THE RIGHT 4K STAND CARD
+(function init3dTilt() {
+  var card = document.getElementById("umiSec2Right");
+  var img = document.getElementById("umiTiltImg");
+  if (!card || !img) return;
 
-  var scene = new THREE.Scene();
+  card.addEventListener("mousemove", function(e) {
+    var rect = card.getBoundingClientRect();
+    var x = e.clientX - rect.left;
+    var y = e.clientY - rect.top;
+    var centerX = rect.width / 2;
+    var centerY = rect.height / 2;
 
-  var camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-  camera.position.set(0, 5, 20);
+    var rotateX = ((y - centerY) / centerY) * -14;
+    var rotateY = ((x - centerX) / centerX) * 14;
 
-  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-  renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true;
+    card.style.transform = "perspective(1000px) rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg) scale3d(1.03, 1.03, 1.03)";
+    img.style.transform = "scale(1.08)";
+  });
 
-  // Orbit Controls (Allows User to Drag / Rotate 360)
-  var controls = new THREE.OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.05;
-  controls.maxPolarAngle = Math.PI / 2 - 0.05; // Prevent camera under floor
-  controls.minDistance = 5;
-  controls.maxDistance = 50;
-
-  // Futuristic Studio Lighting
-  var ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
-  scene.add(ambientLight);
-
-  var dirLight1 = new THREE.DirectionalLight(0x00f2fe, 2.5);
-  dirLight1.position.set(15, 20, 15);
-  scene.add(dirLight1);
-
-  var dirLight2 = new THREE.DirectionalLight(0xff4db8, 2.0);
-  dirLight2.position.set(-15, 10, -15);
-  scene.add(dirLight2);
-
-  var pointLight = new THREE.PointLight(0xffffff, 1.5, 50);
-  pointLight.position.set(0, 10, 0);
-  scene.add(pointLight);
-
-  // Load .GLB 3D Stand Model
-  var loader = new THREE.GLTFLoader();
-  var modelPath = "file:///D:/ahmed%20exhbtion/dubai%20health%20design%20v02.glb";
-
-  loader.load(
-    modelPath,
-    function (gltf) {
-      var model = gltf.scene;
-      
-      // Auto Center & Scale 3D Model
-      var box = new THREE.Box3().setFromObject(model);
-      var center = box.getCenter(new THREE.Vector3());
-      var size = box.getSize(new THREE.Vector3());
-
-      model.position.sub(center); // Center to origin
-      model.position.y += size.y / 2; // Sit on floor
-
-      var maxDim = Math.max(size.x, size.y, size.z);
-      var scale = 12 / maxDim;
-      model.scale.set(scale, scale, scale);
-
-      scene.add(model);
-
-      if (loaderEl) loaderEl.style.opacity = "0";
-      setTimeout(function() { if (loaderEl) loaderEl.style.display = "none"; }, 500);
-
-      // Gentle auto-rotation
-      function animate() {
-        requestAnimationFrame(animate);
-        model.rotation.y += 0.003;
-        controls.update();
-        renderer.render(scene, camera);
-      }
-      animate();
-    },
-    function (xhr) {
-      // Progress
-    },
-    function (error) {
-      console.warn("Local GLB file direct load fallback to 3D procedural stand visualization:", error);
-      
-      // FALLBACK 3D TECH PAVILION CREATION IF LOCAL PATH BLOCKED BY BROWSER CORS
-      var group = new THREE.Group();
-      
-      // Base Platform
-      var baseGeo = new THREE.BoxGeometry(14, 0.4, 10);
-      var baseMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2, metalness: 0.8 });
-      var baseMesh = new THREE.Mesh(baseGeo, baseMat);
-      group.add(baseMesh);
-
-      // Glowing Double Decker Pillars
-      var pillarGeo = new THREE.BoxGeometry(0.8, 6, 0.8);
-      var pillarMat = new THREE.MeshStandardMaterial({ color: 0x00f2fe, emissive: 0x00f2fe, emissiveIntensity: 0.5 });
-      
-      var p1 = new THREE.Mesh(pillarGeo, pillarMat); p1.position.set(-6, 3, -4); group.add(p1);
-      var p2 = new THREE.Mesh(pillarGeo, pillarMat); p2.position.set(6, 3, -4); group.add(p2);
-      var p3 = new THREE.Mesh(pillarGeo, pillarMat); p3.position.set(-6, 3, 4); group.add(p3);
-      var p4 = new THREE.Mesh(pillarGeo, pillarMat); p4.position.set(6, 3, 4); group.add(p4);
-
-      // Upper Roof Structure
-      var roofGeo = new THREE.BoxGeometry(14, 0.6, 10);
-      var roofMat = new THREE.MeshStandardMaterial({ color: 0xe91e8c, emissive: 0xe91e8c, emissiveIntensity: 0.4, roughness: 0.3 });
-      var roofMesh = new THREE.Mesh(roofGeo, roofMat);
-      roofMesh.position.set(0, 6.3, 0);
-      group.add(roofMesh);
-
-      // Inner LED Display Arc
-      var arcGeo = new THREE.CylinderGeometry(4, 4, 3, 32, 1, true, 0, Math.PI);
-      var arcMat = new THREE.MeshStandardMaterial({ color: 0x00f2fe, side: THREE.DoubleSide, emissive: 0x00f2fe, emissiveIntensity: 0.8 });
-      var arcMesh = new THREE.Mesh(arcGeo, arcMat);
-      arcMesh.position.set(0, 2, -1);
-      group.add(arcMesh);
-
-      scene.add(group);
-
-      if (loaderEl) loaderEl.style.opacity = "0";
-      setTimeout(function() { if (loaderEl) loaderEl.style.display = "none"; }, 500);
-
-      function animateFallback() {
-        requestAnimationFrame(animateFallback);
-        group.rotation.y += 0.005;
-        controls.update();
-        renderer.render(scene, camera);
-      }
-      animateFallback();
-    }
-  );
-
-  window.addEventListener("resize", function () {
-    camera.aspect = container.clientWidth / container.clientHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(container.clientWidth, container.clientHeight);
+  card.addEventListener("mouseleave", function() {
+    card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+    img.style.transform = "scale(1)";
   });
 })();
 </script>
